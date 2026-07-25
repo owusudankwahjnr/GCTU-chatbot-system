@@ -1,0 +1,44 @@
+{% load static %}
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="keywords" content="admin, dashboard, crm, analytics, ecommerce, team, vendor, ai chat bot, backend, panel">
+<meta name="description" content="Finx - Best multipurpose admin dashboard template.">
+<meta name="author" content="Maraviya Infotech">
+
+<title>{% block title %}{{title}} {% if title %}- {% endif %} Finx {% endblock %}</title>
+
+<!-- App favicon -->
+<link rel="shortcut icon" href="{% static 'assets/img/favicon/favicon.ico' %}">
+
+<!-- Icon CSS -->
+<link href="{% static 'assets/css/vendor/materialdesignicons.min.css' %}" rel="stylesheet">
+<link href="{% static 'assets/css/vendor/remixicon.css' %}" rel="stylesheet">
+
+<!-- Vendor -->
+<link href="{% static 'assets/css/vendor/datatables.bootstrap5.min.css' %}" rel="stylesheet">
+<link href="{% static 'assets/css/vendor/responsive.datatables.min.css' %}" rel="stylesheet">
+<link href="{% static 'assets/css/vendor/daterangepicker.css' %}" rel="stylesheet">
+<link href="{% static 'assets/css/vendor/bootstrap.min.css' %}" rel="stylesheet">
+<link href="{% static 'assets/css/vendor/apexcharts.css' %}" rel="stylesheet">
+<link href="{% static 'assets/css/vendor/simplebar.css' %}" rel="stylesheet">
+<link href="{% static 'assets/css/vendor/jquery-jvectormap-1.2.2.css' %}" rel="stylesheet">
+
+<!-- Main CSS -->
+
+<link rel="stylesheet" id="mainCss" href="{% static 'assets/css/style.css' %}">
+
+<script>
+  (function () {
+    const mode = localStorage.getItem("fx-mode") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.body?.setAttribute("data-fx-mode", mode);
+
+    if (mode === "dark") {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "/static/assets/css/dark.css";
+      link.id = "dark";
+      document.head.appendChild(link);
+    }
+  })();
+</script>

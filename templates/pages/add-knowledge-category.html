@@ -1,0 +1,37 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+{% include "includes/breadcrumb_1.html" %}
+<div class="fx-content">
+    <div class="fx-row justify-center">
+        <div class="fx-col-12 fx-col-md-8 fx-col-lg-6">
+            <div class="fx-card shadow-md rounded-2xl p-4">
+                <div class="fx-card-content">
+                    <form method="post" class="fx-form space-y-4">
+                        {% csrf_token %}
+                        {{ form.non_field_errors }}
+
+                        <div class="fx-form-group">
+                            <label for="id_name" class="form-label font-medium">Category Name</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <div class="text-danger mt-1 text-sm">{{ form.name.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <br>
+                        <div class="fx-form-group d-flex gap-2 justify-between">
+                            <button type="submit" class="btn btn-primary w-auto">
+                                <i class="ri-check-line"></i> Add Category
+                            </button>
+                            <a href="{% url 'add_knowledge_entry' %}" class="btn btn-outline-secondary w-auto">
+                                <i class="ri-arrow-go-back-line"></i> Back to Form
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

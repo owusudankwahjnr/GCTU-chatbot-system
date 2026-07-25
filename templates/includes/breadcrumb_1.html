@@ -1,0 +1,21 @@
+<div class="fx-page-title fx-page-title-2 mb-4">
+    <div class="fx-breadcrumb">
+        <h5>{{ page_title|default:"Untitled Page" }}</h5>
+        <ul>
+            <li><a href="{% url 'home' %}">Finx</a></li>
+            {% if breadcrumb_items %}
+                {% for item in breadcrumb_items %}
+                    <li>
+                        {% if item.url %}
+                            <a href="{{ item.url }}">{{ item.label }}</a>
+                        {% else %}
+                            {{ item.label }}
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            {% else %}
+                <li>{{ page_title }}</li>
+            {% endif %}
+        </ul>
+    </div>
+</div>

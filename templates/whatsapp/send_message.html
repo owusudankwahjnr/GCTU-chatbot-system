@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Message</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.1.2/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-50">
+    <div class="max-w-xl mx-auto py-8 px-6">
+        <h1 class="text-3xl font-semibold text-center text-blue-600 mb-6">Send a Message</h1>
+
+        <form id="sendMessageForm" class="space-y-4">
+            {% csrf_token %}
+            <div>
+                <label for="phone" class="block text-lg font-medium">Phone Number</label>
+                <input type="text" id="phone" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-md" placeholder="Enter phone number" required>
+            </div>
+
+            <div>
+                <label for="message" class="block text-lg font-medium">Message</label>
+                <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md" placeholder="Enter your message" required></textarea>
+            </div>
+
+            <div class="flex justify-between">
+                <button type="submit" class="bg-blue-600 text-white py-2 px-6 rounded-md hover:bg-blue-500">Send Message</button>
+            </div>
+        </form>
+
+        <div id="responseMessage" class="mt-6 hidden p-4 text-center border rounded-md text-green-600 bg-green-100"></div>
+        <div id="errorMessage" class="mt-6 hidden p-4 text-center border rounded-md text-red-600 bg-red-100"></div>
+    </div>
+
+    <script>
+        document.getElementById("sendMessageForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const phone = document.getElementById("phone").value;
+            const message = document.getElementById("message").value;
+
+            const formData = {
+                phone: phone,
+                message: message
+            };
+
+            fetch("/whatsapp/send-message/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData),
+            })
+            .then(response => response.json())
+            .then(data => {
+                const responseMessage = document.getElementById("responseMessage");
+                const errorMessage = document.getElementById("errorMessage");
+
+                if (data.status === "success") {
+                    responseMessage.textContent = "Message sent successfully!";
+                    responseMessage.classList.remove("hidden");
+                    errorMessage.classList.add("hidden");
+                } else {
+                    errorMessage.textContent = data.error || "An error occurred.";
+                    errorMessage.classList.remove("hidden");
+                    responseMessage.classList.add("hidden");
+                }
+            })
+            .catch(error => {
+                const errorMessage = document.getElementById("errorMessage");
+                errorMessage.textContent = "An error occurred while sending the message.";
+                errorMessage.classList.remove("hidden");
+            });
+        });
+    </script>
+</body>
+</html>

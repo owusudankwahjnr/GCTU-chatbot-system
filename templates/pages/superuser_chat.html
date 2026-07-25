@@ -1,0 +1,352 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block content %}
+<div class="fx-chatapp">
+    <div class="fx-card chatapp-card">
+        <div id="fx_chat">
+            <div class="chat-sidebar-overlay"></div>
+            <div id="chat_sidebar">
+                <div id="profile">
+                    <div class="wrap">
+                        <div class="user-wrap">
+                            <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                <img id="profile-img" src="/static/assets/img/user/1.jpg"
+                                    class="online profile-img" alt="user" >
+                            </button>
+                            <ul class="dropdown-menu status-options">
+                                <li id="status-online" class="active"><span
+                                        class="status-circle"></span>
+                                    <a href="javascript:void(0)">Online</a>
+                                </li>
+                                <li id="status-away"><span class="status-circle"></span>
+                                    <a href="javascript:void(0)">Away</a>
+                                </li>
+                                <li id="status-busy"><span class="status-circle"></span>
+                                    <a href="javascript:void(0)">Busy</a>
+                                </li>
+                                <li id="status-offline"><span class="status-circle"></span>
+                                    <a href="javascript:void(0)">Offline</a>
+                                </li>
+                            </ul>
+                            <p>{{ request.user.get_full_name }}{% if is_superuser %} (Superuser){% endif %}</p>
+                        </div>
+                        <div class="user-tool">
+                            <div class="dropdown">
+                                <button class="btn btn-secondary dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="mdi mdi-dots-vertical" title="Info"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Account</a></li>
+                                    <li><a class="dropdown-item" href="#">Update</a></li>
+                                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                                </ul>
+                            </div>
+                            <a href="javascript:void(0)" class="close-chat-list"><i
+                                    class="ri-close-line"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div id="search">
+                    <label><i class="ri-search-line"></i></label>
+                    <input type="text" id="userSearch" data-search=""
+                        placeholder="Search contacts..." >
+                </div>
+                <div id="contacts">
+                    {% if no_session %}
+                        <div class="text-center p-4 text-muted">
+                            <p class="mb-0">{% if is_superuser %}No chat sessions available.{% else %}No active chat sessions assigned to you.{% endif %}</p>
+                        </div>
+                    {% else %}
+                    <ul class="contacts-list">
+                        {% for contact in contacts %}
+                        <li class="contact {% if contact == current_chat %} active {% endif %}">
+                            <a href="{% url 'superuser_chat' contact %}" class="text-decoration-none">
+                            <div class="user-list">
+                                <span class="contact-status busy"></span>
+                                <img src="/static/assets/img/user/3.jpg" alt="user" >
+                                <div class="meta">
+                                    <p class="name" data-filter-item data-filter-name="{{ contact }}">{{ contact }}</p>
+                                    <p class="preview">
+                                        <span>FROM:</span>
+                                        {% if "@c.us" in contact %}
+                                            whatsapp
+                                        {% else %}
+                                            facebook
+                                        {% endif %}
+                                    </p>
+<!--                                    <span class="pending">3</span>-->
+                                </div>
+                            </div>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="content">
+                <div class="contact-profile">
+                    <div class="user-detail">
+                        {% if current_chat %}
+                        <a href="javascript:void(0)" class="fx-btn-chat"><i class="ri-add-line"></i></a>
+                        <img src="/static/assets/img/user/2.jpg" alt="user" >
+                        <div class="name">
+                            <p>{{ current_chat }}</p>
+                            <span class="online">Online</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="fx-chat-tools">
+                        <div class="dropdown fx-search-popup" title="Search">
+                            <button class="btn btn-secondary dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="ri-search-line"></i>
+                            </button>
+                            <div class="search dropdown-menu">
+                                <input type="text">
+                                <a href="javascript:void(0)"><i class="ri-search-line"></i></a>
+                            </div>
+                        </div>
+                        <div class="dropdown" title="Settings">
+                            <button class="btn btn-secondary dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="ri-settings-line"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                {% if current_chat %}
+                                    {% if is_superuser %}
+                                        <li><a class="dropdown-item" href="#">Session Info</a></li>
+                                        <li><a class="dropdown-item" href="#">Assigned Agent: {{ session.assigned_agent.user.get_full_name|default:"Unassigned" }}</a></li>
+                                        <li><a class="dropdown-item" href="#">Status: {{ session.is_active|yesno:"Active,Ended" }}</a></li>
+                                    {% else %}
+                                        <li><a class="dropdown-item" href="#">Contact Info</a></li>
+                                        <li><a class="dropdown-item" href="#">Select Message</a></li>
+                                        <li><a class="dropdown-item" href="#">Clear Message</a></li>
+                                        <li><a class="dropdown-item" href="#">Mute Notification</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'end_chat' chat_id=current_chat %}">End Session</a></li>
+                                    {% endif %}
+                                {% else %}
+                                    <li><a class="dropdown-item" href="#">No Action</a></li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="messages">
+                    <ul>
+                        {% for message in messages %}
+                        {% if message.from %}
+                        <li class="sent" data-msg-id="{{ message.id }}">
+                            <img src="/static/assets/img/user/1.jpg" alt="user" >
+                            <p>{{ message.body }}</p>
+                            <span class="date-time see"><i class="ri-check-double-line"></i>{{ message.timestamp }}</span>
+                        </li>
+                        {% else %}
+                        <li class="replies" data-msg-id="{{ message.id }}">
+                            <img src="/static/assets/img/user/2.jpg" alt="user" >
+                            <p>{{ message.body }}</p>
+                            <span class="date-time">{{ message.timestamp }}</span>
+                        </li>
+                        {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="message-input">
+                    <div class="wrap-send">
+                        <div class="dropdown dropdown-emoji">
+                            <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                <i class="ri-emoji-sticker-line"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">😀</a></li>
+                                <li><a class="dropdown-item" href="#">😁</a></li>
+                                <li><a class="dropdown-item" href="#">😂</a></li>
+                                <li><a class="dropdown-item" href="#">😃</a></li>
+                                <li><a class="dropdown-item" href="#">😄</a></li>
+                                <li><a class="dropdown-item" href="#">😅</a></li>
+                                <li><a class="dropdown-item" href="#">😇</a></li>
+                                <li><a class="dropdown-item" href="#">😆</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown p-btn dropdown-pin">
+                            <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                <i class="ri-attachment-line"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#"><i
+                                            class="ri-user-add-line"></i><span>Contact</span></a></li>
+                                <li><a class="dropdown-item" href="#"><i
+                                            class="ri-file-add-line"></i><span>Document</span></a></li>
+                                <li><a class="dropdown-item" href="#"><i
+                                            class="ri-camera-3-line"></i><span>Camera</span></a></li>
+                                <li><a class="dropdown-item" href="#"><i
+                                            class="ri-image-line"></i><span>Image</span></a></li>
+                            </ul>
+                        </div>
+                        <form class="wrap-send">
+                            {% csrf_token %}
+                            <input id="sentmsg" type="text" placeholder="Write your message..." {% if is_superuser %}disabled{% endif %} required />
+                            <button type="submit" class="submit send-btn" {% if is_superuser %}disabled{% endif %}>
+                                <i class="ri-send-plane-line"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function ($) {
+    "use strict";
+
+    $(".messages").animate({ scrollTop: $(document).height() }, "fast");
+
+    $(".expand-button").click(function () {
+        $("#profile").toggleClass("expanded");
+        $("#contacts").toggleClass("expanded");
+    });
+
+    function newMessage() {
+        const messageInput = $("#sentmsg");
+        const message = messageInput.val().trim();
+        const phone = "{{ current_chat }}";  // Jinja: Rendered value for recipient phone number
+
+        if (!message) return;
+
+        // Optional: update contact preview
+        $('.contact.active .preview').html('<span>You: </span>' + message);
+
+        // Send message to backend
+        fetch("/customer_support/send-message/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCookie('csrftoken')
+            },
+            body: JSON.stringify({ phone: phone, message: message })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                alert("Error: " + data.details);
+            } else {
+                console.log("Message sent!", data);
+            }
+        })
+        .catch(error => {
+            console.error("Error sending message:", error);
+        });
+
+        messageInput.val(""); // Clear input field
+    }
+
+    // Button click sends message
+    $('.submit').click(function (e) {
+        e.preventDefault();
+        newMessage();
+    });
+
+    // Pressing Enter sends message
+    $(window).on('keydown', function (e) {
+        if (e.which == 13 && $('#sentmsg').is(':focus')) {
+            e.preventDefault();
+            newMessage();
+            return false;
+        }
+    });
+
+    // Search contact sidebar
+    $(document).ready(function () {
+        $('[data-search]').on('keyup', function () {
+            var searchVal = $(this).val();
+            var filterItems = $('[data-filter-item]');
+            if (searchVal !== '') {
+                filterItems.closest(".contact").addClass('hide');
+                $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').closest(".contact").removeClass('hide');
+            } else {
+                filterItems.closest(".contact").removeClass('hide');
+            }
+        });
+    });
+
+    // CSRF helper
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            const cookies = document.cookie.split(";");
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === name + "=") {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+})(jQuery);
+
+// ====== Real-time message polling ======
+let lastMessageId = getLastMessageId();
+
+function getLastMessageId() {
+    const lastMessage = document.querySelector(".messages ul li:last-child");
+    return lastMessage ? lastMessage.dataset.msgId : null;
+}
+
+function fetchNewMessages() {
+    const chatId = "{{ current_chat|default:'' }}".trim();  // Jinja renders this
+
+    if (!chatId) {
+        // No active chat, skip polling
+        return;
+    }
+
+    const url = `/customer_support/fetch-new-messages/${chatId}/?last_id=${lastMessageId || ''}`;
+
+    fetch(url, {
+        method: "GET",
+        headers: {
+            "X-Requested-With": "XMLHttpRequest"
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.messages && data.messages.length > 0) {
+            const messageList = document.querySelector(".messages ul");
+
+            data.messages.forEach(msg => {
+                const li = document.createElement("li");
+                li.dataset.msgId = msg.id;
+                li.classList.add(msg.from ? "sent" : "replies");
+
+                li.innerHTML = `
+                    <img src="/static/assets/img/user/${msg.from ? '1' : '2'}.jpg" alt="user">
+                    <p>${msg.body}</p>
+                    <span class="date-time">${msg.from ? '<i class="ri-check-double-line"></i>' : ''}${msg.timestamp}</span>
+                `;
+                messageList.appendChild(li);
+                lastMessageId = msg.id;
+            });
+
+            document.querySelector(".messages").scrollTop = document.querySelector(".messages").scrollHeight;
+        }
+    })
+    .catch(err => console.error("Error fetching new messages:", err));
+}
+
+// Start polling only if chatId exists
+if ("{{ current_chat|default:'' }}".trim()) {
+    setInterval(fetchNewMessages, 3000);
+}
+</script>
+{% endblock %}

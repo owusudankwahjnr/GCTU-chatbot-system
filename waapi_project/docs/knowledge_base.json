@@ -1,0 +1,23 @@
+[
+  {
+    "content": "If you didn’t receive a password reset email:\r\n1. Make sure you used your correct GCTU student or staff email.\r\n2. Ensure you're logged into Outlook at https://outlook.office.com/mail/\r\n3. If you can’t remember your email, visit the Software Unit for help.\nPossible Cause: if user don't provide an official GCTU mail which is Users GCTU mail, ending @live.edu.gh\nLocation/Contact: Visit the Software Unit for more informations",
+    "category": "Password Reset",
+    "subcategory": "SIP / ERP - No Email Received",
+    "audience": "all",
+    "question": "I did not receive an Email to reset my password"
+  },
+  {
+    "content": "To reset your ERP password as a student:\r\n1. Visit https://erp.gctu.edu.gh/sip/forgot_password.php\r\n2. Enter your email in the format: indexnumber@live.gctu.edu.gh\r\n3. A secure link will be sent to your email.\nPossible Cause: 1. I have forgotten my password.\r\n2. Phone got stollen.\r\n3. Some friends have access to my portal\nLocation/Contact: visit the software Unit",
+    "category": "Password Reset",
+    "subcategory": "SIP / ERP - Student",
+    "audience": "staff",
+    "question": "How do i reset my password?"
+  },
+  {
+    "content": "To reset your ERP password as a staff member:\r\n1. Visit https://erp.gctu.edu.gh/forget_password.php\r\n2. Enter your GCTU staff email address.\r\n3. You will receive a secure password reset link.\nPossible Cause: 1. Forgotten password\r\n2. Can't Access the Staff Portal\nLocation/Contact: Contact the Software Unit if the problem isn't fixed",
+    "category": "Password Reset",
+    "subcategory": "SIP/ERP Staff",
+    "audience": "staff",
+    "question": "How do i reset my password?"
+  }
+]

@@ -1,0 +1,59 @@
+<!-- Header -->
+<header class="fx-header">
+    <div class="container-fluid">
+        <div class="fx-header-items">
+            <div class="left-header">
+                <a href="javascript:void(0)" class="fx-toggle-sidebar">
+                    <span class="outer-ring">
+                        <span class="inner-ring"></span>
+                    </span>
+                </a>
+                <div class="header-search-box">
+                    <div class="header-search-drop">
+                        <a href="javascript:void(0)" class="open-search"><i class="ri-search-line"></i></a>
+                        <form class="fx-search">
+                            <input class="search-input" type="text" placeholder="Search...">
+                            <a href="javascript:void(0)" class="search-btn"><i class="ri-search-line"></i>
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="right-header">
+                <div class="fx-right-tool display-screen">
+                    <a class="fx-screen full" href="javascript:void(0)"><i class="ri-fullscreen-line"></i></a>
+                    <a class="fx-screen reset" href="javascript:void(0)"><i
+                            class="ri-fullscreen-exit-line"></i></a>
+                </div>
+                <div class="fx-right-tool display-dark">
+                    <a class="fx-mode dark" href="javascript:void(0)"><i class="ri-moon-clear-line"></i></a>
+                    <a class="fx-mode light" href="javascript:void(0)"><i class="ri-sun-line"></i></a>
+                </div>
+                <div class="fx-right-tool fx-user-drop">
+                    <div class="fx-hover-drop">
+                        <div class="fx-hover-tool">
+                            <img class="user" src="/static/assets/img/user/1.jpg" alt="user">
+                        </div>
+                        <div class="fx-hover-drop-panel right">
+                            <div class="details">
+                                <h6>{{ request.user.get_full_name }}</h6>
+                                <p>{{ request.user.email }}</p>
+                            </div>
+                            <ul class="border-top">
+                                <li><a href="team-profile.html">Profile</a></li>
+                                <li><a href="{% url 'chat_list' %}">Chat</a></li>
+                                <li><a href="/admin">Admin Page</a></li>
+                                <li><a href="/admin/password_change/">Password Reset</a></li>
+                            </ul>
+                            <ul class="border-top">
+                                <li><a href="{% url 'logout' %}"><i class="ri-logout-circle-r-line"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+{% include "includes/notifySidebar.html" %}

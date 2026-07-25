@@ -1,0 +1,100 @@
+[
+  {
+    "content": "1. Students eligible for graduation must make sure there's no result issue on the results slip\r\n2. Students eligible for graduation must pay the graduation fee.\r\n\r\nFor more inquiries, you can visit your respective faculties or Academic Affairs Office\nPossible Cause: Failure to meet requirements or unpaid fees.\nLocation/Contact: Office to your respective faculty: https://maps.app.goo.gl/LwkaApzZvaFVrZk28?g_st=ipc",
+    "category": "Graduation & Certificates",
+    "subcategory": "Graduation & Certificates",
+    "audience": "student",
+    "question": "What are the requirements for graduation or where do i go to make inquiries about graduation?"
+  },
+  {
+    "content": "this is the link for accessing the student LSM portal\r\nhttps://lms.gctu.edu.gh/login/index.php\r\n\r\nFor students, log in using your GCTU Index Number as your Username / GCTU STUDENT EMAIL, and Pa55@gctu as the default password.\r\n\r\nFor faculty and staff, log in using your GCTU Username (i.e. your GCTU Email Address without the @gctu.edu.gh) / GCTU Official Email, and Pa55@gctu as the default password.\r\n\r\nAll first time users are required to change the default password to their own for personal security and privacy. If you don’t know your login credentials, or you encounter any difficulty logging in, kindly contact the Centre for Online Learning & Teaching (COLT) at colt@gctu.edu.gh, or 0302984005, for assistance.",
+    "category": "Student Portals",
+    "subcategory": "LMS Portal",
+    "audience": "student",
+    "question": "How do i access the LSM?"
+  },
+  {
+    "content": "1. Log in to the GCTU E-Library using this link: https://elibrarygctu.remotexs.co/user/login with your student email credentials.\r\n2. If you do not have your logins for the GCTU E-Library, go to the Main Library for your logins\nPossible Cause: Expired login or network issues.\nLocation/Contact: Main Library: https://maps.app.goo.gl/LwkaApzZvaFVrZk28?g_st=ipc",
+    "category": "Student Portals",
+    "subcategory": "Library & E-Resources",
+    "audience": "all",
+    "question": "How do I access e-books and journals/library portal"
+  },
+  {
+    "content": "You can access the student portal via https://erp.gctu.edu.gh/sip/noticeboard.php",
+    "category": "Student Portals",
+    "subcategory": "SIP / ERP - Portal",
+    "audience": "student",
+    "question": "how do i access my sip / erp or student portal"
+  },
+  {
+    "content": "Log in to the student portal with this link: https://erp.gctu.edu.gh/sip/noticeboard.php, go to Academics > Results.\nPossible Cause: 1. Fees are unpaid\r\n2. Results are not uploaded yet\r\n3. Failure to engage in examination\r\n4. Courses not registered\nLocation/Contact: Student Portal / move to their respective faculties",
+    "category": "Exams and Results",
+    "subcategory": "Check results/Resolve results Issue",
+    "audience": "student",
+    "question": "How can I check my examination results or how do i resolve my result issues?"
+  },
+  {
+    "content": "Log into the student portal at https://erp.gctu.edu.gh/sip/course_registration.php after paying fees  via bank deposit. at GCB Select courses from your program curriculum and submit for approval. Registration opens at the start of each semester; follow the academic calendar.\nLocation/Contact: Online: Student portal\r\nhttps://erp.gctu.edu.gh/sip/course_registration.php",
+    "category": "Course Registration",
+    "subcategory": "Registration Process",
+    "audience": "student",
+    "question": "How do I register for courses at GCTU?"
+  },
+  {
+    "content": "1. Visit the CBG bank to make payments for courses you are resitting.\r\n2. Visit the ERP system to print out the courses you are resitting.\r\n3. Make photocopies of the bank receipt and the printed courses\r\n4. Visit the account office for authorization\r\n5. Submit the forms at your respective faculty for furtherr assistance\nPossible Cause: On your result slip showing F, X, or I in some courses\nLocation/Contact: Visit your respective faculty for assistance",
+    "category": "Resit Not Mounted",
+    "subcategory": "Wrong resit courses",
+    "audience": "student",
+    "question": "How do i register my resit courses"
+  },
+  {
+    "content": "Visit the nearest CBG bank and request for a GCTU payment request from.",
+    "category": "Account",
+    "subcategory": "Bank For fee payment",
+    "audience": "student",
+    "question": "Where do i pay my fees"
+  },
+  {
+    "content": "1. Make sure you pay half or more of your fees if in semester 1 else make full payment \r\n2. Go to the account office at A12 to verify payment\r\n3. Register your courses using this link: https://erp.gctu.edu.gh/sip/course_registration.php\r\n4. visit your department if courses are not showing or wrong courses are showing\nPossible Cause: Do not know or have access to the link for course registration\nLocation/Contact: Visit your respective faculties for assistance.",
+    "category": "Course Registration",
+    "subcategory": "course registration",
+    "audience": "student",
+    "question": "How do i register my courses"
+  },
+  {
+    "content": "Individual students cannot change their date of birth on the ERP system and therefore must visit the Academic Affairs\nPossible Cause: Wrong date of birth\nLocation/Contact: The Academic Affairs office can be located at Block B\r\nlink: https://examplelocation.com",
+    "category": "Change of Details",
+    "subcategory": "name/date of birth",
+    "audience": "all",
+    "question": "How do i change my date of birth on the erp system"
+  },
+  {
+    "content": "To reset your E-library password:\r\n1. Visit https://elibrarygctu.remotexs.co/user/password\r\n2. Enter your GCTU email address.\r\n3. A secure reset link will be sent.",
+    "category": "Password Reset",
+    "subcategory": "E-library",
+    "audience": "all",
+    "question": "How do I reset my library portal password?"
+  },
+  {
+    "content": "If you didn’t receive a password reset email:\r\n1. Make sure you used your correct GCTU student or staff email.\r\n2. Ensure you're logged into Outlook at https://outlook.office.com/mail/\r\n3. If you can’t remember your email, visit the Software Unit for help.\nPossible Cause: if user don't provide an official GCTU mail which is Users GCTU mail, ending @live.edu.gh\nLocation/Contact: Visit the Software Unit for more informations",
+    "category": "Password Reset",
+    "subcategory": "SIP / ERP - No Email Received",
+    "audience": "all",
+    "question": "I did not receive an Email to reset my password"
+  },
+  {
+    "content": "To reset your ERP password as a student:\r\n1. Visit https://erp.gctu.edu.gh/sip/forgot_password.php\r\n2. Enter your email in the format: indexnumber@live.gctu.edu.gh\r\n3. A secure link will be sent to your email.\nPossible Cause: 1. I have forgotten my password.\r\n2. Phone got stollen.\r\n3. Some friends have access to my portal\nLocation/Contact: visit the software Unit",
+    "category": "Password Reset",
+    "subcategory": "SIP / ERP - Student",
+    "audience": "student",
+    "question": "How do i reset my password?"
+  },
+  {
+    "content": "To reset your ERP password as a staff member:\r\n1. Visit https://erp.gctu.edu.gh/forget_password.php\r\n2. Enter your GCTU staff email address.\r\n3. You will receive a secure password reset link.\nPossible Cause: 1. Forgotten password\r\n2. Can't Access the Staff Portal\nLocation/Contact: Contact the Software Unit on +233 59 254 8087 if the problem isn't fixed",
+    "category": "Password Reset",
+    "subcategory": "SIP/ERP Staff",
+    "audience": "staff",
+    "question": "How do i reset my password?"
+  }
+]

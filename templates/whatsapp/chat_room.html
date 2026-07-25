@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-Time Chat</title>
+  <!-- Tailwind CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+  <div class="max-w-3xl mx-auto my-10 p-6 bg-white shadow-md rounded-lg">
+    <h1 class="text-2xl font-bold mb-4">Chat Room</h1>
+
+    <!-- Chat History -->
+    <div id="chat-log" class="h-80 overflow-y-scroll border border-gray-300 p-4 mb-4">
+      {% for msg in messages %}
+        <div class="mb-2 p-2 {{ msg.from_me|yesno:'bg-blue-200, bg-gray-200' }} rounded">
+          <strong>{{ msg.from_number }}</strong>: {{ msg.body }}
+          <div class="text-xs text-gray-500">{{ msg.timestamp }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Message Input Form -->
+    <form id="chat-form" class="flex">
+      <input type="text" id="chat-message-input" class="flex-grow p-2 border border-gray-300 rounded-l-md" placeholder="Type your message..." autocomplete="off">
+      <button type="submit" class="bg-blue-600 text-white p-2 rounded-r-md">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const chatLog = document.getElementById("chat-log");
+    const chatForm = document.getElementById("chat-form");
+    const messageInput = document.getElementById("chat-message-input");
+
+    // Determine ws protocol
+    const wsScheme = window.location.protocol === "https:" ? "wss" : "ws";
+    // Connect to WebSocket endpoint (adjust if needed)
+    const chatSocket = new WebSocket(wsScheme + '://' + window.location.host + '/ws/chat/');
+
+    chatSocket.onmessage = function(e) {
+      const data = JSON.parse(e.data);
+      const message = data.message;
+      const phone = data.phone;
+
+      // Append new message to chat log
+      const messageElement = document.createElement("div");
+      messageElement.classList.add("mb-2", "p-2", "bg-gray-200", "rounded");
+      messageElement.innerHTML = `<strong>${phone}</strong>: ${message}`;
+      chatLog.appendChild(messageElement);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    };
+
+    chatSocket.onclose = function(e) {
+      console.error("Chat socket closed unexpectedly");
+    };
+
+    // Option 1: Send message via WebSocket
+    chatForm.onsubmit = function(e) {
+      e.preventDefault();
+      const message = messageInput.value.trim();
+      if (message !== "") {
+        chatSocket.send(JSON.stringify({
+          "message": message,
+          "phone": "User"  // Replace with actual sender ID if needed
+        }));
+        messageInput.value = "";
+      }
+    };
+
+    // Option 2: Alternatively, you could use AJAX to send a message via /send-message/ endpoint.
+    // Uncomment below and comment out the WebSocket send code in chatForm.onsubmit if you prefer.
+    /*
+    chatForm.onsubmit = function(e) {
+      e.preventDefault();
+      const message = messageInput.value.trim();
+      if (message !== "") {
+        fetch("/whatsapp/send-message/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}"
+          },
+          body: JSON.stringify({
+            "phone": "RecipientPhoneNumber", // Adjust accordingly
+            "message": message
+          })
+        }).then(response => response.json())
+          .then(data => console.log("Sent:", data))
+          .catch(error => console.error("Error:", error));
+        messageInput.value = "";
+      }
+    };
+    */
+  </script>
+</body>
+</html>

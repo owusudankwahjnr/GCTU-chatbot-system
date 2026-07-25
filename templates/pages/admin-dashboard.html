@@ -1,0 +1,505 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <!-- Breadcrumb with Integrated Filter -->
+    {% include "includes/breadcrumb.html" %}
+
+    <!-- Overview Cards -->
+    <div class="row">
+        <div class="col-xl-3 col-md-6">
+            <div class="fx-card card-1">
+                <div class="fx-card-content label-card text-dark dark:bg-dark dark:text-light">
+                    <div class="title">
+                        <div class="growth-numbers">
+                            <h4>Chats Today</h4>
+                            <h5>{{ chats_today }}</h5>
+                        </div>
+                        <span class="icon"><i class="ri-message-3-line"></i></span>
+                    </div>
+                    <p class="card-groth {% if chats_today_growth >= 0 %}up{% else %}down{% endif %}">
+                        <i class="ri-arrow-{% if chats_today_growth >= 0 %}up{% else %}down{% endif %}-line"></i>
+                        {{ chats_today_growth|floatformat:1 }}%
+                        <span>Last Month</span>
+                    </p>
+                    <div class="mini-chart">
+                        <div id="chatsTodayNumbers" style="height: 60px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="fx-card card-2">
+                <div class="fx-card-content label-card text-dark dark:bg-dark dark:text-light">
+                    <div class="title">
+                        <div class="growth-numbers">
+                            <h4>Active Agents</h4>
+                            <h5>{{ active_agents }}</h5>
+                        </div>
+                        <span class="icon"><i class="ri-shield-user-line"></i></span>
+                    </div>
+                    <p class="card-groth {% if active_agents_growth >= 0 %}up{% else %}down{% endif %}">
+                        <i class="ri-arrow-{% if active_agents_growth >= 0 %}up{% else %}down{% endif %}-line"></i>
+                        {{ active_agents_growth|floatformat:1 }}%
+                        <span>Last Month</span>
+                    </p>
+                    <div class="mini-chart">
+                        <div id="activeAgentsNumbers" style="height: 60px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="fx-card card-3">
+                <div class="fx-card-content label-card text-dark dark:bg-dark dark:text-light">
+                    <div class="title">
+                        <div class="growth-numbers">
+                            <h4>Avg. Chat Duration</h4>
+                            <h5>{{ avg_chat_duration }} min</h5>
+                        </div>
+                        <span class="icon"><i class="ri-timer-line"></i></span>
+                    </div>
+                    <p class="card-groth {% if avg_chat_duration_growth >= 0 %}up{% else %}down{% endif %}">
+                        <i class="ri-arrow-{% if avg_chat_duration_growth >= 0 %}up{% else %}down{% endif %}-line"></i>
+                        {{ avg_chat_duration_growth|floatformat:1 }}%
+                        <span>Last Month</span>
+                    </p>
+                    <div class="mini-chart">
+                        <div id="avgDurationNumbers" style="height: 60px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="fx-card card-4">
+                <div class="fx-card-content label-card text-dark dark:bg-dark dark:text-light">
+                    <div class="title">
+                        <div class="growth-numbers">
+                            <h4>Chats This Month</h4>
+                            <h5>{{ chats_month }}</h5>
+                        </div>
+                        <span class="icon"><i class="ri-calendar-line"></i></span>
+                    </div>
+                    <p class="card-groth {% if chats_month_growth >= 0 %}up{% else %}down{% endif %}">
+                        <i class="ri-arrow-{% if chats_month_growth >= 0 %}up{% else %}down{% endif %}-line"></i>
+                        {{ chats_month_growth|floatformat:1 }}%
+                        <span>Last Month</span>
+                    </p>
+                    <div class="mini-chart">
+                        <div id="chatsMonthNumbers" style="height: 60px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="fx-card card-5">
+                <div class="fx-card-content label-card text-dark dark:bg-dark dark:text-light">
+                    <div class="title">
+                        <div class="growth-numbers">
+                            <h4>AI Replies</h4>
+                            <h5>{{ ai_replies }}</h5>
+                        </div>
+                        <span class="icon"><i class="ri-robot-line"></i></span>
+                    </div>
+                    <p class="card-groth">
+                        {{ ai_reply_percentage|floatformat:1 }}%
+                        <span>of Total</span>
+                    </p>
+                    <div class="mini-chart">
+                        <div id="aiRepliesNumbers" style="height: 60px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="fx-card card-6">
+                <div class="fx-card-content label-card text-dark dark:bg-dark dark:text-light">
+                    <div class="title">
+                        <div class="growth-numbers">
+                            <h4>Human Replies</h4>
+                            <h5>{{ human_replies }}</h5>
+                        </div>
+                        <span class="icon"><i class="ri-user-line"></i></span>
+                    </div>
+                    <p class="card-groth">
+                        {{ human_reply_percentage|floatformat:1 }}%
+                        <span>of Total</span>
+                    </p>
+                    <div class="mini-chart">
+                        <div id="humanRepliesNumbers" style="height: 60px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6 col-md-6" id="aiVsHumanCard">
+            <div class="fx-card card-7">
+                <div class="fx-card-content label-card text-dark dark:bg-dark dark:text-light">
+                    <div class="title">
+                        <div class="growth-numbers">
+                            <h4>AI vs Human Replies</h4>
+                            <h5>{{ ai_replies }} / {{ human_replies }}</h5>
+                        </div>
+                        <span class="icon"><i class="ri-bar-chart-line"></i></span>
+                    </div>
+                    <div class="mini-chart">
+                        <div id="aiVsHumanChart" style="height: 100px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events and Chat Volume -->
+    <div class="row">
+        <div class="col-xl-4 col-md-12">
+            <div class="fx-card">
+                <div class="fx-card-header dark:bg-dark-dark">
+                    <h4 class="fx-card-title dark:text-light">Recent Events</h4>
+                    <div class="header-tools">
+                        <a href="{% url 'superuser_chat_list' %}" class="link" title="View More"><i class="ri-arrow-right-line"></i></a>
+                    </div>
+                </div>
+                <div class="fx-card-content text-dark dark:bg-dark dark:text-light">
+                    <div class="fx-event-list">
+                        <ul>
+                            {% for event in recent_events %}
+                            <li>
+                                <span class="date {% if event.is_today %}active{% endif %}">
+                                    <span>{{ event.date.day }}</span>
+                                    <span class="day">{{ event.date|date:"D" }}</span>
+                                </span>
+                                <p>
+                                    <span class="time">{{ event.time|date:"H:i" }}</span>
+                                    Chat started with {{ event.user_number }} ({{ event.app_platform }})
+                                </p>
+                            </li>
+                            {% empty %}
+                            <li>No recent events.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-8 col-md-12">
+            <div class="fx-card revenue-overview">
+                <div class="fx-card-header header-575 dark:bg-dark-dark">
+                    <h4 class="fx-card-title dark:text-light">Chat Volume Overview</h4>
+                    <div class="header-tools">
+                        <a href="javascript:void(0)" class="m-r-10 fx-full-card">
+                            <i class="ri-fullscreen-line" title="Full Screen"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="fx-card-content text-dark dark:bg-dark dark:text-light">
+                    <div class="fx-chart-content">
+                        <div id="overviewChart" style="height: 300px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agent Status and Recent Chat Sessions -->
+    <div class="row">
+        <div class="col-xl-4 col-md-12">
+            <div class="fx-card">
+                <div class="fx-card-header dark:bg-dark-dark">
+                    <h4 class="fx-card-title dark:text-light">Agent Status</h4>
+                    <div class="header-tools">
+                        <div class="fx-date-range dots">
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fx-card-content text-dark dark:bg-dark dark:text-light">
+                    <div class="fx-chart-header-2">
+                        <div class="block">
+                            <h6>Available</h6>
+                            <h5><span class="up">{{ available_agents }} ({{ available_percentage|floatformat:1 }}%)
+                            <i class="ri-arrow-up-line"></i></span></h5>
+                        </div>
+                        <div class="block">
+                            <h6>Busy</h6>
+                            <h5><span class="down" style="color: #5f6af5;">{{ busy_agents }} ({{ busy_percentage|floatformat:1 }}%)
+                            <i class="ri-arrow-down-line"></i></span></h5>
+                        </div>
+                        <div class="block">
+                            <h6>Offline</h6>
+                            <h5><span class="down" style="color: #ff4f7f;">{{ offline_agents }} ({{ offline_percentage|floatformat:1 }}%)
+                            <i class="ri-arrow-down-line"></i></span></h5>
+                        </div>
+                    </div>
+                    <div class="fx-chart-content">
+                        <div id="campaignsChart" style="height: 250px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-8 col-md-12">
+            <div class="fx-card" id="dealtbl">
+                <div class="fx-card-header dark:bg-dark-dark">
+                    <h4 class="fx-card-title dark:text-light">Recent Chat Sessions</h4>
+                    <div class="header-tools">
+                        <a href="{% url 'superuser_chat_list' %}" class="m-r-10 link" title="View More">
+                            <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="fx-card-content card-default">
+                    <div class="deal-table">
+                        <div class="table-responsive">
+                            <table id="lead-data-table" class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>User</th>
+                                        <th>Agent</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for session in recent_sessions %}
+                                    <tr>
+                                        <td class="token">{{ session.id }}</td>
+                                        <td><span class="name">{{ session.user_name|default:session.user_number }} ({{ session.app_platform }})</span></td>
+                                        <td>{{ session.assigned_agent.user.get_full_name|default:"Unassigned" }}</td>
+                                        <td>{{ session.started_at|date:"d/m/Y" }}</td>
+                                        <td class="{% if session.is_active %}active{% else %}close{% endif %}">
+                                            {{ session.is_active|yesno:"Active,Ended" }}
+                                        </td>
+                                        <td>
+                                            <div class="d-flex justify-content-center">
+                                                <a href="{% url 'superuser_chat' session.user_number %}" class="btn btn-outline-success dark:border-success-light dark:text-success-light">
+                                                    <i class="ri-information-line"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="6" class="text-center dark:text-gray-400">No recent chat sessions.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.41.0/dist/apexcharts.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Common chart settings
+    const isDarkMode = document.documentElement.classList.contains('dark-mode');
+    const textColor = isDarkMode ? '#d1d5db' : '#373d3f';
+    const gridColor = isDarkMode ? '#4b5563' : '#e7e7e7';
+
+    // Mini Chart: Common Options
+    const miniChartOptions = {
+        chart: { type: 'area', height: 60, sparkline: { enabled: true } },
+        stroke: { width: 2, curve: 'smooth' },
+        fill: { type: 'gradient', gradient: { shadeIntensity: 0.5, opacityFrom: 0.4, opacityTo: 0 } },
+        dataLabels: { enabled: false },
+        tooltip: { enabled: false },
+        colors: ['#007bff'],
+        grid: { show: false }
+    };
+
+    // Chats Today Mini Chart
+    new ApexCharts(document.querySelector("#chatsTodayNumbers"), {
+        ...miniChartOptions,
+        series: [{ name: 'Chats', data: {{ chats_today_trend|safe }} }],
+    }).render();
+
+    // Active Agents Mini Chart
+    new ApexCharts(document.querySelector("#activeAgentsNumbers"), {
+        ...miniChartOptions,
+        series: [{ name: 'Agents', data: {{ active_agents_trend|safe }} }],
+    }).render();
+
+    // Avg. Chat Duration Mini Chart
+    new ApexCharts(document.querySelector("#avgDurationNumbers"), {
+        ...miniChartOptions,
+        series: [{ name: 'Duration', data: {{ avg_chat_duration_trend|safe }} }],
+    }).render();
+
+    // Chats This Month Mini Chart
+    new ApexCharts(document.querySelector("#chatsMonthNumbers"), {
+        ...miniChartOptions,
+        series: [{ name: 'Chats', data: {{ chats_month_trend|safe }} }],
+    }).render();
+
+    // AI Replies Mini Chart (Placeholder: no trend data yet)
+    new ApexCharts(document.querySelector("#aiRepliesNumbers"), {
+        ...miniChartOptions,
+        series: [{ name: 'AI Replies', data: [{{ ai_replies }}] }],
+    }).render();
+
+    // Human Replies Mini Chart (Placeholder: no trend data yet)
+    new ApexCharts(document.querySelector("#humanRepliesNumbers"), {
+        ...miniChartOptions,
+        series: [{ name: 'Human Replies', data: [{{ human_replies }}] }],
+    }).render();
+
+    // AI vs Human Replies Bar Chart
+    const maxReplies = Math.max({{ ai_replies }}, {{ human_replies }});
+    const yAxisMax = Math.ceil(maxReplies / 25) * 25; // Round up to nearest 25 for clean intervals
+    const aiVsHumanChart = new ApexCharts(document.querySelector("#aiVsHumanChart"), {
+        series: [{
+            name: 'Replies',
+            data: [{{ ai_replies }}, {{ human_replies }}]
+        }],
+        chart: {
+            type: 'bar',
+            height: 100,
+            toolbar: { show: false },
+            foreColor: textColor
+        },
+        plotOptions: {
+            bar: {
+                horizontal: false,
+                columnWidth: '45%',
+                endingShape: 'rounded'
+            }
+        },
+        colors: ['#2bbb93', '#ff4f7f'],
+        dataLabels: { enabled: false },
+        xaxis: {
+            categories: ['AI', 'Human'],
+            labels: { style: { colors: textColor } }
+        },
+        yaxis: {
+            title: { text: 'Replies', style: { color: textColor } },
+            min: 0,
+            max: yAxisMax,
+            tickAmount: 4,
+            labels: { style: { colors: textColor } }
+        },
+        grid: { borderColor: gridColor },
+        tooltip: {
+            theme: isDarkMode ? 'dark' : 'light',
+            y: { formatter: function(val) { return val + " replies"; } }
+        }
+    });
+    aiVsHumanChart.render();
+
+    // Expand/Collapse AI vs Human Card
+    const aiVsHumanCard = document.querySelector('#aiVsHumanCard');
+    const aiVsHumanIcon = aiVsHumanCard.querySelector('.icon');
+    let isExpanded = false;
+
+    aiVsHumanIcon.addEventListener('click', () => {
+        isExpanded = !isExpanded;
+        if (isExpanded) {
+            aiVsHumanCard.classList.remove('col-xl-6', 'col-md-6');
+            aiVsHumanCard.classList.add('col-xl-12', 'col-md-12');
+            document.querySelector('#aiVsHumanChart').style.height = '300px';
+            aiVsHumanChart.updateOptions({ chart: { height: 300 } });
+            aiVsHumanIcon.innerHTML = '<i class="ri-fullscreen-exit-line"></i>'; // Change to collapse icon
+        } else {
+            aiVsHumanCard.classList.remove('col-xl-12', 'col-md-12');
+            aiVsHumanCard.classList.add('col-xl-6', 'col-md-6');
+            document.querySelector('#aiVsHumanChart').style.height = '100px';
+            aiVsHumanChart.updateOptions({ chart: { height: 100 } });
+            aiVsHumanIcon.innerHTML = '<i class="ri-bar-chart-line"></i>'; // Revert to original icon
+        }
+    });
+
+    // Chat Volume Overview Chart
+    window.overviewChart = new ApexCharts(document.getElementById('overviewChart'), {
+        series: [{
+            name: 'Chat Volume',
+            data: {{ chart_data|safe }}
+        }],
+        chart: {
+            type: 'line',
+            height: 400,
+            zoom: { enabled: false },
+            toolbar: { show: false },
+            foreColor: textColor,
+        },
+        colors: ['#ff4f7f'],
+        dataLabels: { enabled: false },
+        stroke: { curve: 'smooth', width: 2 },
+        xaxis: {
+            categories: {{ chart_labels|safe }},
+            labels: { rotate: -45 },
+            title: { text: 'Date' }
+        },
+        yaxis: {
+            title: { text: 'Number of Chats' },
+            min: 0
+        },
+        fill: {
+            type: 'gradient',
+        },
+        grid: { borderColor: '#5f6af5' }
+    });
+    overviewChart.render();
+
+    // Agent Status Chart
+    window.campaignsChart = new ApexCharts(document.getElementById('campaignsChart'), {
+        series: [{{ available_agents }}, {{ busy_agents }}, {{ offline_agents }}],
+        chart: {
+            type: 'donut',
+            height: 350,
+            foreColor: textColor
+        },
+        labels: ['Available', 'Busy', 'Offline'],
+        colors: ['#2bbb93', '#5f6af5', '#ff4f7f'],
+        dataLabels: { enabled: true },
+        legend: { position: 'bottom', labels: { colors: textColor } },
+        responsive: [{
+            breakpoint: 480,
+            options: { chart: { width: 200 }, legend: { position: 'bottom' } }
+        }]
+    });
+    campaignsChart.render();
+
+    // Date Range Filter
+    document.querySelectorAll('.fx-dropdown .dropdown-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const range = e.target.getAttribute('data-range');
+            if (range) {
+                window.location.href = `/?range=${range}`;
+            }
+        });
+    });
+
+    // Theme Toggle Listener
+    const themeToggleObserver = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            if (mutation.attributeName === 'class') {
+                const isDarkMode = document.documentElement.classList.contains('dark-mode');
+                overviewChart.updateOptions({
+                    chart: { foreColor: isDarkMode ? '#d1d5db' : '#333' },
+                    grid: { borderColor: isDarkMode ? '#4b5563' : '#e7e7e7' }
+                });
+                campaignsChart.updateOptions({
+                    chart: { foreColor: isDarkMode ? '#d1d5db' : '#333' },
+                    legend: { labels: { colors: isDarkMode ? '#d1d5db' : '#333' } }
+                });
+                aiVsHumanChart.updateOptions({
+                    chart: { foreColor: isDarkMode ? '#d1d5db' : '#333' },
+                    xaxis: { labels: { style: { colors: isDarkMode ? '#d1d5db' : '#333' } } },
+                    yaxis: { labels: { style: { colors: isDarkMode ? '#d1d5db' : '#333' } }, title: { style: { color: isDarkMode ? '#d1d5db' : '#333' } } },
+                    grid: { borderColor: isDarkMode ? '#4b5563' : '#e7e7e7' },
+                    tooltip: { theme: isDarkMode ? 'dark' : 'light' }
+                });
+            }
+        });
+    });
+    themeToggleObserver.observe(document.documentElement, { attributes: true });
+});
+</script>
+{% endblock %}

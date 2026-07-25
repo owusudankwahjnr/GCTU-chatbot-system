@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    {% include "includes/head.html" %}
+
+</head>
+<body data-fx-mode="light">
+	<main class="wrapper sb-default">
+        <section class="auth-section-2" id="particles-js" style="background-image: url('{% static 'assets/img/bg/bg-login.jpg' %}');">
+            <div class="fx-login-page">
+                <div class="content-detail">
+                    <div class="main-info">
+                        <div class="hero-container">
+                            {% block content %}
+                            {% endblock %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    {% include "includes/scripts.html" %}
+
+</body>
+</html>

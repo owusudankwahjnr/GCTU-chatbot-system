@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% include "includes/head.html" %}
+
+</head>
+<body data-fx-mode="light">
+	<main class="wrapper sb-default">
+      {% include "includes/loader.html" %}
+
+      {% include "includes/header.html" %}
+
+      {% include "includes/sidebar.html" %}
+
+      <!-- main content -->
+		<div class="fx-main-content">
+			<div class="container-fluid">
+              {% block content %}
+              {% endblock %}
+			</div>
+        </div>
+
+      {% include "includes/footer.html" %}
+      {% include "includes/featureTools.html" %}
+
+
+    </main>
+    {% include "includes/scripts.html" %}
+    {% block extra_js %}
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,124 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block content %}
+
+    <!-- Breadcrumb -->
+    {% include "includes/breadcrumb_1.html" %}
+
+    <!-- Form Content -->
+    <div class="fx-content">
+        <div class="fx-row">
+            <div class="fx-col-12">
+                <div class="fx-card">
+                    <div class="fx-card-content">
+                        <form method="POST" class="fx-form">
+                            {% csrf_token %}
+                            <div class="fx-row">
+                                <div class="fx-col-12 fx-col-md-6">
+                                    <div class="fx-form-group">
+                                        <label class="form-label">{{ form.category.label }}</label>
+
+                                        <div class="d-flex align-items-center gap-2">
+                                            {{ form.category }}
+                                            <a href="{% url 'add_knowledge_category' %}" class="btn btn-sm btn-outline-secondary" style="white-space: nowrap;">
+                                                <i class="ri-add-line"></i> Add
+                                            </a>
+                                        </div>
+
+                                        {% if form.category.errors %}
+                                            <div class="text-danger">{{ form.category.errors }}</div>
+                                        {% endif %}
+                                        <small class="form-text text-muted">{{ form.category.help_text }}</small>
+                                    </div>
+                                </div>
+                                <div class="fx-col-12 fx-col-md-6">
+                                    <div class="fx-form-group">
+                                        <label class="form-label">{{ form.subcategory.label }}</label>
+                                        {{ form.subcategory }}
+                                        {% if form.subcategory.errors %}
+                                            <div class="text-danger">{{ form.subcategory.errors }}</div>
+                                        {% endif %}
+                                        <small class="form-text text-muted">{{ form.subcategory.help_text }}</small>
+                                    </div>
+                                </div>
+                                <div class="fx-col-12">
+                                    <div class="fx-form-group">
+                                        <label class="form-label">{{ form.question.label }}</label>
+                                        {{ form.question }}
+                                        {% if form.question.errors %}
+                                            <div class="text-danger">{{ form.question.errors }}</div>
+                                        {% endif %}
+                                        <small class="form-text text-muted">{{ form.question.help_text }}</small>
+                                    </div>
+                                </div>
+                                <div class="fx-col-12">
+                                    <div class="fx-form-group">
+                                        <label class="form-label">{{ form.answer.label }}</label>
+                                        {{ form.answer }}
+                                        {% if form.answer.errors %}
+                                            <div class="text-danger">{{ form.answer.errors }}</div>
+                                        {% endif %}
+                                        <small class="form-text text-muted">{{ form.answer.help_text }}</small>
+                                    </div>
+                                </div>
+                                <div class="fx-col-12 fx-col-md-6">
+                                    <div class="fx-form-group">
+                                        <label class="form-label">{{ form.cause.label }}</label>
+                                        {{ form.cause }}
+                                        {% if form.cause.errors %}
+                                            <div class="text-danger">{{ form.cause.errors }}</div>
+                                        {% endif %}
+                                        <small class="form-text text-muted">{{ form.cause.help_text }}</small>
+                                    </div>
+                                </div>
+                                <div class="fx-col-12 fx-col-md-6">
+                                    <div class="fx-form-group">
+                                        <label class="form-label">{{ form.location.label }}</label>
+                                        {{ form.location }}
+                                        {% if form.location.errors %}
+                                            <div class="text-danger">{{ form.location.errors }}</div>
+                                        {% endif %}
+                                        <small class="form-text text-muted">{{ form.location.help_text }}</small>
+                                    </div>
+                                </div>
+                                <div class="fx-col-12 fx-col-md-6">
+                                    <div class="fx-form-group">
+                                        <label class="form-label">{{ form.audience.label }}</label>
+                                        {{ form.audience }}
+                                        {% if form.audience.errors %}
+                                            <div class="text-danger">{{ form.audience.errors }}</div>
+                                        {% endif %}
+                                        <small class="form-text text-muted">{{ form.audience.help_text }}</small>
+                                    </div>
+                                </div>
+                                <div class="fx-col-12">
+                                    <div class="fx-form-group">
+                                        <button type="submit" class="btn btn-primary">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Theme toggle listener for dark mode
+    const themeToggleObserver = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            if (mutation.attributeName === 'class') {
+                const isDarkMode = document.documentElement.classList.contains('dark-mode');
+                // Update form styles if needed
+            }
+        });
+    });
+    themeToggleObserver.observe(document.documentElement, { attributes: true });
+});
+</script>
+{% endblock %}
