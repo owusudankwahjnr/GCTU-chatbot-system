@@ -38,7 +38,11 @@ To run this system locally or in production, you will need the following install
    ```
 
 5. **Set Up Environment Variables:**
-   Create a `.env` file in the root directory (same level as `manage.py`) and populate it with your credentials:
+   Create a `.env` file in the root directory (same level as `manage.py`) and populate it with your credentials. You can obtain the necessary API keys from the following links:
+   - **Google Gemini API Key**: [Google AI Studio](https://aistudio.google.com/app/apikey)
+   - **WhatsApp API (UltraMsg)**: [UltraMsg Dashboard](https://ultramsg.com/)
+   - **Facebook Graph API**: [Meta for Developers](https://developers.facebook.com/apps)
+
    ```env
    # API Keys for generative models
    GOOGLE_GENAI_KEY=your_google_gemini_api_key
